@@ -1,0 +1,222 @@
+{
+ "start": "prologue",
+ "nodes": {
+  "prologue": {
+   "type": "scene",
+   "title": "Prologue",
+   "time": "1 min",
+   "text": "Le narrateur, hors de l'histoire, accueille le public sur le palier : il présente Melia et sa soirée, puis explique la règle : « Ce soir, vous êtes la voix intérieure de Melia. Scannez, votez, elle vous obéira. »",
+   "next": "scene1"
+  },
+  "scene1": {
+   "type": "scene",
+   "title": "Scène 1 · L'apéro",
+   "time": "0-5 min",
+   "text": "Arrivées. Charlie lance le jeu de cartes, Melia distribue.",
+   "next": "vote1"
+  },
+  "vote1": {
+   "type": "vote",
+   "title": "Vote 1",
+   "question": "À qui Melia donne la carte vérité « Qui ici te plaît le plus ? »",
+   "options": [
+    {
+     "label": "Tess",
+     "next": "tess_s2"
+    },
+    {
+     "label": "Emie",
+     "next": "emie_s2"
+    }
+   ]
+  },
+  "tess_s2": {
+   "type": "scene",
+   "title": "Scène 2 · Branche Tess",
+   "time": "5-11 min",
+   "branch": "tess",
+   "text": "Tess retourne la question : « Quelqu'un ici regarde beaucoup Melia… ». Ugo tique.",
+   "next": "tess_v2"
+  },
+  "tess_v2": {
+   "type": "vote",
+   "title": "Vote 2",
+   "branch": "tess",
+   "question": "Melia rit avec Tess ou la recadre ?",
+   "options": [
+    {
+     "label": "Rire",
+     "next": "tess_rire"
+    },
+    {
+     "label": "Recadrer",
+     "next": "tess_recadrer"
+    }
+   ]
+  },
+  "tess_rire": {
+   "type": "scene",
+   "title": "Rire",
+   "branch": "tess",
+   "text": "Tess, encouragée, impose à Melia la carte « Embrasse la personne de ton choix ».",
+   "next": "tess_v3a"
+  },
+  "tess_v3a": {
+   "type": "vote",
+   "title": "Vote 3",
+   "branch": "tess",
+   "question": "Melia embrasse Charlie ou Emie ?",
+   "options": [
+    {
+     "label": "Charlie",
+     "next": "fin_placard"
+    },
+    {
+     "label": "Emie",
+     "next": "fin_deteste"
+    }
+   ]
+  },
+  "tess_recadrer": {
+   "type": "scene",
+   "title": "Recadrer",
+   "branch": "tess",
+   "text": "Tess, vexée, s'isole sur le balcon.",
+   "next": "tess_v3b"
+  },
+  "tess_v3b": {
+   "type": "vote",
+   "title": "Vote 3",
+   "branch": "tess",
+   "question": "Melia va parler à Tess ?",
+   "options": [
+    {
+     "label": "Oui",
+     "next": "fin_amitie"
+    },
+    {
+     "label": "Non",
+     "next": "fin_vengeance"
+    }
+   ]
+  },
+  "emie_s2": {
+   "type": "scene",
+   "title": "Scène 2 · Branche Emie",
+   "time": "5-11 min",
+   "branch": "emie",
+   "text": "Emie répond « Ugo » avec un rire forcé, puis part chercher des glaçons.",
+   "next": "emie_v2"
+  },
+  "emie_v2": {
+   "type": "vote",
+   "title": "Vote 2",
+   "branch": "emie",
+   "question": "Melia suit Emie en cuisine ?",
+   "options": [
+    {
+     "label": "Oui",
+     "next": "emie_oui"
+    },
+    {
+     "label": "Non",
+     "next": "emie_non"
+    }
+   ]
+  },
+  "emie_oui": {
+   "type": "scene",
+   "title": "Oui",
+   "branch": "emie",
+   "text": "Moment à deux : Emie avoue son crush.",
+   "next": "emie_v3a"
+  },
+  "emie_v3a": {
+   "type": "vote",
+   "title": "Vote 3",
+   "branch": "emie",
+   "question": "Melia embrasse Emie ou la repousse ?",
+   "options": [
+    {
+     "label": "Embrasser",
+     "next": "fin_c1"
+    },
+    {
+     "label": "Repousser",
+     "next": "fin_deni"
+    }
+   ]
+  },
+  "emie_non": {
+   "type": "scene",
+   "title": "Non",
+   "branch": "emie",
+   "text": "Charlie tente sa chance au salon.",
+   "next": "emie_v3b"
+  },
+  "emie_v3b": {
+   "type": "vote",
+   "title": "Vote 3",
+   "branch": "emie",
+   "question": "Melia accepte le flirt ou dit la vérité…",
+   "options": [
+    {
+     "label": "Flirt",
+     "next": "fin_porte"
+    },
+    {
+     "label": "Vérité",
+     "next": "fin_confident"
+    }
+   ]
+  },
+  "fin_placard": {
+   "type": "end",
+   "title": "Fin · Le placard",
+   "tone": "orange",
+   "text": "Melia s'affiche avec Charlie, Emie part effondrée, Tess satisfaite."
+  },
+  "fin_deteste": {
+   "type": "end",
+   "title": "Fin · Tout le monde se déteste",
+   "tone": "red",
+   "text": "Ugo explose, Tess filme, Charlie vexé, tous claquent la porte."
+  },
+  "fin_amitie": {
+   "type": "end",
+   "title": "Fin · Quinze ans d'amitié",
+   "tone": "orange",
+   "text": "Tess avoue sa peur de la perdre, Melia se confie enfin à elle."
+  },
+  "fin_vengeance": {
+   "type": "end",
+   "title": "Fin · La vengeance",
+   "tone": "red",
+   "text": "Tess révèle le crush d'Emie à Ugo, le couple explose, Melia et Emie face à face."
+  },
+  "fin_c1": {
+   "type": "end",
+   "title": "Fin C1 · Tout le monde va bien",
+   "tone": "green",
+   "text": "Melia assume, Ugo et Emie se séparent en douceur, Charlie la soutient, Tess s'excuse. Dernier toast ensemble et ils partent en boite."
+  },
+  "fin_deni": {
+   "type": "end",
+   "title": "Fin · Le déni",
+   "tone": "orange",
+   "text": "Emie humiliée rompt avec Ugo, Melia garde son secret mais la perd."
+  },
+  "fin_porte": {
+   "type": "end",
+   "title": "Fin · La porte fermée",
+   "tone": "orange",
+   "text": "Emie les voit, le couple part, SMS d'Emie : « Oublie. »"
+  },
+  "fin_confident": {
+   "type": "end",
+   "title": "Fin · Le confident",
+   "tone": "orange",
+   "text": "Charlie la soutient et la pousse à rejoindre Emie sur le palier."
+  }
+ }
+}
