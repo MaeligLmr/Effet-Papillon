@@ -27,7 +27,7 @@ function cancel() { closeDialog(dialog.kind === 'prompt' ? null : false); }
 <template>
   <Teleport to="body">
     <div v-if="dialog.open" class="overlay" @keydown.esc="cancel" @click.self="cancel">
-      <form class="card dlg pop" @submit.prevent="ok">
+      <form class="card dlg" @submit.prevent="ok">
         <span class="tag pink">{{ dialog.title }}</span>
         <p class="dlg-msg">{{ dialog.message }}</p>
         <input v-if="dialog.kind === 'prompt'" ref="input" v-model="dialog.value" class="dlg-input"

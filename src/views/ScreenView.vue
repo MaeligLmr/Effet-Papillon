@@ -1,4 +1,5 @@
 <script setup>
+import Poster from '../components/Poster.vue';
 import { computed } from 'vue';
 import qrcode from 'qrcode-generator';
 import { useGame, useCountdown, tone } from '../lib/game.js';
@@ -28,7 +29,7 @@ const plural = (n) => `${n} vote${n > 1 ? 's' : ''}`;
         <main v-if="s && node">
       <template v-if="s.phase === 'voting'">
         <span class="tag">{{ node.title }} · votez sur votre téléphone</span>
-        <div :key="s.round" class="poster pop"><h2 class="q">{{ node.question }}</h2></div>
+        <Poster :key="s.round" ><h2 class="q">{{ node.question }}</h2></Poster>
         <div class="timer-wrap">
           <div class="timer"><i :style="{ width: pct + '%' }"></i></div>
           <div class="num">{{ secs }}</div>
@@ -36,11 +37,11 @@ const plural = (n) => `${n} vote${n > 1 ? 's' : ''}`;
       </template>
       <template v-else-if="s.phase === 'result'">
         <span class="tag">Résultat</span>
-        <div :key="s.round" class="poster pop"><h2 class="big">Melia choisit <span class="stamp">{{ node.options[s.winner].label }}</span></h2></div>
+        <Poster :key="s.round" ><h2 class="big">Melia choisit <span class="stamp">{{ node.options[s.winner].label }}</span></h2></Poster>
       </template>
       <template v-else-if="s.phase === 'end'">
         <span class="tag">Fin</span>
-        <div class="card pop"><h2>{{ node.title }}</h2><p>{{ node.text }}</p></div>
+        <div class="card"><h2>{{ node.title }}</h2><p>{{ node.text }}</p></div>
         <p class="note thanks">merci d’avoir été sa voix.</p>
       </template>
       <div v-else class="join">
@@ -67,31 +68,31 @@ const plural = (n) => `${n} vote${n > 1 ? 's' : ''}`;
 
 <style scoped>
 .screen { padding: 3vh 4vw; gap: 2.5vh; }
-.logo { font-family: var(--display); font-size: 2.2vw; text-transform: uppercase; }
-main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3vh; min-height: 0; }
-.poster { padding: 2.4vh 2.4vw; }
-.q { font-size: 5.4vw; }
-.big { font-size: 8vw; }
+.logo { font-family: var(--title); font-size: 2.2vw; text-transform: uppercase; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2vh; min-height: 0; }
+.poster { padding: calc(var(--band) + 0.5vh) calc(var(--band) + 1vw); } /* couronne identique à la page vote (même taille, mêmes points) */
+.q { font-size: 3.5vw; }
+.big { font-size: 5.2vw; }
 .timer-wrap { display: flex; align-items: center; gap: 2vw; }
 .timer-wrap .timer { flex: 1; height: 3.2vh; }
-.num { font-size: 5.5vw; }
+.num { font-size: 3.6vw; }
 .bars { display: grid; gap: 2vh; }
 .row { display: grid; grid-template-columns: 17vw 1fr 8vw; align-items: center; gap: 1.5vw; }
-.lab { font-family: var(--display); font-size: 3.6vw; text-transform: uppercase; }
+.lab { font-family: var(--title); font-size: 2.5vw; text-transform: uppercase; }
 .track { height: 9vh; border: 4px solid var(--paper); background: rgba(0, 0, 0, .5); }
-.fill { height: 100%; background: var(--tone, var(--pink)); transition: width .35s ease-out; }
-.cnt { font-family: var(--display); font-size: 3.6vw; text-align: right; }
-.row.win .lab, .row.win .cnt { color: var(--pink); }
+.fill { height: 100%; background: var(--tone, var(--yellow)); transition: width .35s ease-out; }
+.cnt { font-family: var(--title); font-size: 2.5vw; text-align: right; }
+.row.win .lab, .row.win .cnt { color: var(--yellow); }
 .row.lose { opacity: .4; }
-.sub { font-size: 2.6vw; max-width: 70vw; margin-top: 1.5vh; }
-.bars .sub { font-size: 1.6vw; rotate: 0deg; font-family: var(--mono); color: var(--paper); }
+.sub { font-size: 1.9vw; max-width: 70vw; margin-top: 1.5vh; }
+.bars .sub { font-size: 1.6vw; rotate: 0deg; font-family: var(--body); color: var(--paper); }
 .join { display: flex; align-items: center; gap: 4vw; }
-.join .big { font-size: 6.2vw; }
-.qr { background: #fff; padding: 2vh; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--hot); line-height: 0; width: min(54vh, 36vw); height: min(54vh, 36vw); flex: none; }
+.join .big { font-size: 4vw; }
+.qr { background: #fff; padding: 2vh; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--orange); line-height: 0; width: min(54vh, 36vw); height: min(54vh, 36vw); flex: none; }
 .qr :deep(svg) { width: 100%; height: 100%; }
-.url { font-size: 1.5vw; word-break: break-all; margin-top: 1.5vh; }
-footer { display: flex; justify-content: space-between; font-size: 1.3vw; opacity: .8; }
-.card h2 { font-size: 4.4vw; }
-.card p { font-size: 1.8vw; margin-top: 1.4vh; }
-.thanks { font-size: 3.4vw; }
+.url { font-size: 1.6vw; word-break: break-all; margin-top: 1.5vh; }
+footer { display: flex; justify-content: space-between; font-size: 1.3vw; color: var(--gray); }
+.card h2 { font-size: 3.4vw; }
+.card p { font-size: 1.9vw; margin-top: 1.4vh; }
+.thanks { font-size: 2.4vw; }
 </style>

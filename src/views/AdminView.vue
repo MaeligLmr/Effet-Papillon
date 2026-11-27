@@ -7,6 +7,14 @@ import { confirmDialog, promptDialog } from '../lib/dialog.js';
 const { s, node } = useGame({ tally: true });
 const unlocked = ref(false);
 const gotoId = ref(story.start);
+// menu de secours groupé (scènes / votes / fins), libellés complets (jamais tronqués)
+const gotoGroups = [
+  { label: 'Scènes', type: 'scene' }, { label: 'Votes', type: 'vote' }, { label: 'Fins', type: 'end' },
+].map((g) => ({
+  label: g.label,
+  items: Object.entries(story.nodes).filter(([, n]) => n.type === g.type)
+    .map(([id, n]) => ({ id, label: n.type === 'vote' ? `${n.title} — ${n.question}` : n.title })),
+}));
 
 async function unlock() {
   if (DEMO !== null) { unlocked.value = true; return; } // mode design : pas de clé
@@ -98,7 +106,9 @@ async function doReset() {
           <summary>Secours</summary>
           <p class="small" style="margin: .5rem 0">Sauter à une étape (en cas d’erreur) :</p>
           <select v-model="gotoId">
-            <option v-for="(n, id) in story.nodes" :key="id" :value="id">{{ n.title }} — {{ (n.question || n.text).slice(0, 40) }}</option>
+            <optgroup v-for="g in gotoGroups" :key="g.label" :label="g.label">
+              <option v-for="o in g.items" :key="o.id" :value="o.id">{{ o.label }}</option>
+            </optgroup>
           </select>
           <button class="btn ghost small-btn" @click="enter(gotoId)">Aller</button>
           <p style="margin-top: .8rem"><button class="btn pink small-btn" @click="doReset">Tout remettre à zéro</button></p>
@@ -112,21 +122,21 @@ async function doReset() {
 <style scoped>
 .admin { padding: 16px; max-width: 760px; width: 100%; margin: 0 auto; gap: 22px; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.logo { font-family: var(--display); font-size: 1.4rem; text-transform: uppercase; }
-.card h2 { font-size: 2rem; margin: .4rem 0 .6rem; }
+.logo { font-family: var(--title); font-size: 1.4rem; text-transform: uppercase; }
+.card h2 { font-size: 1.45rem; margin: .5rem 0 .7rem; }
 .card p { line-height: 1.45; }
 .actions { display: grid; gap: 12px; }
-.actions .btn { font-size: 2rem; padding: 1.1rem; }
+.actions .btn { font-size: 1.35rem; padding: 1.1rem; }
 .total { font-size: 1.5rem !important; }
 .row { display: grid; grid-template-columns: 7rem 1fr 3rem; gap: 10px; align-items: center; margin: .35rem 0; }
 .track { height: 26px; border: 3px solid var(--ink); background: #fff; }
-.fill { height: 100%; background: var(--tone, var(--red)); transition: width .3s; }
-.row b { font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
-.row.win b { color: var(--red); }
+.fill { height: 100%; background: var(--tone, var(--mauve)); transition: width .3s; }
+.row b { font-family: var(--title); font-size: 1rem; text-transform: uppercase; }
+.row.win b { color: var(--plum); }
 .pick { display: flex; gap: 10px; flex-wrap: wrap; margin-top: .6rem; align-items: center; }
 .pick .btn, .small-btn { font-size: 1rem; padding: .45rem .8rem; }
 .log { font-size: .85rem; line-height: 1.7; }
-details summary { cursor: pointer; font-family: var(--display); font-size: 1.2rem; text-transform: uppercase; }
-select { font: inherit; padding: .4rem; border: 3px solid var(--ink); max-width: 100%; }
+details summary { cursor: pointer; font-family: var(--title); font-size: 1.2rem; text-transform: uppercase; }
+select { font: inherit; padding: .5rem; border: 3px solid var(--ink); width: 100%; margin-bottom: 12px; background: #fff; color: var(--ink); text-overflow: ellipsis; }
 .small { font-size: .8rem; opacity: .8; }
 </style>

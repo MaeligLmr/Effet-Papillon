@@ -18,7 +18,7 @@ export const now = () => Date.now() + game.offset;
 
 // couleur par personnage / option
 export function tone(label, i) {
-  return { Tess: 'pink', Emie: 'red', Charlie: 'white' }[label] || ['white', 'pink'][i % 2];
+  return { Tess: 'mauve', Emie: 'orange', Charlie: 'olive' }[label] || ['yellow', 'white'][i % 2];
 }
 
 async function syncClock() {

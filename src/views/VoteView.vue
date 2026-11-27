@@ -1,4 +1,5 @@
 <script setup>
+import Poster from '../components/Poster.vue';
 import { ref, computed } from 'vue';
 import { db, useGame, useCountdown, tone } from '../lib/game.js';
 
@@ -35,7 +36,7 @@ async function vote(option) {
     <main v-if="s && node">
       <template v-if="s.phase === 'voting'">
         <span class="tag">{{ node.title }} · Tu es sa voix intérieure</span>
-        <div class="poster pop" :key="s.round"><h2 class="q">{{ node.question }}</h2></div>
+        <Poster :key="s.round"><h2 class="q">{{ node.question }}</h2></Poster>
         <div class="timer-wrap">
           <div class="timer"><i :style="{ width: pct + '%' }"></i></div>
           <div class="num">{{ secs }}</div>
@@ -50,9 +51,9 @@ async function vote(option) {
 
       <template v-else-if="s.phase === 'result'">
         <span class="tag">Résultat</span>
-        <div class="poster pop" :key="s.round">
+        <Poster :key="s.round">
           <h2 class="q">Melia choisit<br><span class="stamp">{{ node.options[s.winner].label }}</span></h2>
-        </div>
+        </Poster>
         <p class="note">{{ voted ? (mine.option === s.winner ? 'tu as été entendu·e.' : 'cette fois, la salle a décidé autrement.') : 'regarde la scène !' }}</p>
       </template>
 
@@ -76,15 +77,15 @@ async function vote(option) {
 <style scoped>
 .vote { padding: 10px 16px 24px; }
 main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-block: 8px; }
-.head { font-size: clamp(2.8rem, 15vw, 4.2rem); line-height: .95; }
-.poster .q { font-size: clamp(2.1rem, 11.5vw, 3.1rem); }
-.poster { padding: 1.7rem 1.3rem 1.9rem; }
+.head { font-size: clamp(1.9rem, 10.5vw, 2.8rem); }
+.poster .q { font-size: clamp(1.35rem, 7vw, 1.95rem); }
+.poster { padding: calc(var(--band) + 0.5rem); }
 .opts { display: grid; gap: 16px; padding-right: 5px; }
-.opts .btn { font-size: clamp(1.9rem, 10vw, 2.6rem); padding: 1.05rem .8rem; width: 100%; }
+.opts .btn { font-size: clamp(1.4rem, 7.5vw, 2rem); padding: 1rem .8rem; width: 100%; }
 .timer-wrap { display: flex; align-items: center; gap: 16px; padding-right: 6px; }
 .timer-wrap .timer { flex: 1; }
-.num { font-size: 2.2rem; }
-.chosen { outline: 4px solid var(--pink); outline-offset: 3px; }
+.num { font-size: 1.7rem; }
+.chosen { outline: 4px solid var(--yellow); outline-offset: 3px; }
 .dim { opacity: .35; pointer-events: none; }
 .card p { font-size: 1.05rem; line-height: 1.5; }
 </style>

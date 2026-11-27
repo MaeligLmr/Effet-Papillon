@@ -40,5 +40,7 @@ La clé publishable est publique par conception (elle finit dans le JS du site) 
 ## Structure
 - `src/story.json` : tout le scénario (scènes, votes, fins)
 - `src/lib/game.js` : état temps réel · `admin.js` : actions régie · `dialog.js` : popups internes
-- `src/views/` : Vote, Screen, Admin · `src/components/` : Decor (autocollants, filtres grunge), Modal
-- `src/style.css` : direction artistique · `src/assets/` : SVG décor
+- `src/views/` : Vote, Screen, Admin · `src/components/` : Poster (affiche + couronne de points dessinée en canvas), Decor (fond, papillons et marques aléatoires), Modal
+- `src/style.css` : direction artistique (palette, polices Boldonse + Courier New)
+- `src/assets/papillons/white/` et `src/assets/halftone_marks/white/` : images tirées au sort à chaque ouverture (1 papillon + 1 marque, soit 2 assets par page) — ajouter/retirer un fichier suffit
+- `src/assets/backgrounds/bg.png` : bande d'image en bas à droite · `public/favicon.ico` : favicon
